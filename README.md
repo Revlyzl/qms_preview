@@ -10,7 +10,7 @@ All data is fake and stays in this browser's `localStorage` under the `qms.` pre
 npx serve .
 ```
 
-Or open `index.html` straight from disk. On a desktop the app shows inside a phone frame. On a phone it fills the screen.
+Or open `index.html` straight from disk. On a desktop the app shows inside a phone frame, with a demo guide beside it (accounts, a short walkthrough, reset). On a phone or a narrow or short window the app fills the screen, and the same guide opens from the **Demo** tab on the left edge. Click an account in the guide to fill the login form; inside a module it copies the username instead.
 
 ## Demo accounts
 

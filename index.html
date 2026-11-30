@@ -7,6 +7,10 @@
   <title>QMS Preview</title>
   <meta name="description" content="Web preview of the QMS (Quality Management System) quality-control app (pure HTML/CSS/JS, demo data in localStorage).">
   <link rel="icon" href="assets/app_icon.png">
+  <script>
+    /* Apply the saved light/dark choice before first paint (key kept outside the qms. prefix so Reset demo data keeps it) */
+    try { var t = localStorage.getItem('qmsPreview.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (_) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap">
@@ -15,21 +19,56 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/guide.css">
 </head>
 <body>
   <div class="stage">
-    <aside class="side">
-      <img src="assets/app_icon.png" alt="" width="64" height="64">
-      <h1>QMS</h1>
-      <p>Web preview of a Flutter app for factory quality control: QC Field shift tasks, Panel sensory evaluation, Incoming material checks and Finish Goods checks. All data is simulated and stays in this browser.</p>
-      <div class="acc" id="demoAccounts"></div>
-      <button class="resetlink" id="resetDemo" type="button">Reset demo data</button>
+    <aside class="side" id="side">
+      <div class="side-in">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch theme"><span class="ms" aria-hidden="true">dark_mode</span></button>
+        <img src="assets/app_icon.png" alt="" width="64" height="64">
+        <h1>QMS</h1>
+        <p>Web preview of a Flutter app for factory quality control: QC Field shift tasks, Panel sensory evaluation, Incoming material checks and Finish Goods checks. All data is simulated and stays in this browser.</p>
+        <div id="demoGuide" class="guide">
+          <section class="acc">
+            <div class="g-head"><b>Demo accounts</b><span>password <code>demo</code></span></div>
+            <div class="g-sub">Click an account to fill the login form.</div>
+            <div id="demoAccounts" class="acct-list"></div>
+          </section>
+          <section class="acc">
+            <div class="g-head"><b>Try this</b></div>
+            <ol class="tries" id="demoTries"></ol>
+          </section>
+          <div class="g-foot">
+            <span class="kbd-hint"><kbd>Esc</kbd> = Android back</span>
+            <button class="resetlink" id="resetDemo" type="button">Reset demo data</button>
+          </div>
+        </div>
+      </div>
     </aside>
     <div class="phone" id="phone">
       <div id="app"></div>
       <nav class="navbar" aria-label="Device navigation">
         <button id="deviceBack" type="button" aria-label="Back" title="Back"><span class="ms" aria-hidden="true" style="transform:rotate(180deg)">play_arrow</span></button>
       </nav>
+    </div>
+  </div>
+
+  <!-- Small screens: the side panel moves into this bottom sheet -->
+  <button class="guide-tab" id="guideOpen" type="button" aria-label="Open demo guide" aria-controls="guideSheet" aria-expanded="false">
+    <span class="ms sm" aria-hidden="true">info</span><span>Demo</span>
+  </button>
+  <div class="guide-sheet" id="guideSheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="gs-back" data-close></div>
+    <div class="gs-panel">
+      <div class="gs-grab" aria-hidden="true"></div>
+      <div class="gs-top">
+        <img src="assets/app_icon.png" alt="" width="32" height="32">
+        <b id="guideTitle">QMS demo guide</b>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch theme"><span class="ms" aria-hidden="true">dark_mode</span></button>
+        <button type="button" class="gs-x" data-close aria-label="Close"><span class="ms" aria-hidden="true">close</span></button>
+      </div>
+      <div class="gs-body" id="guideSlot"></div>
     </div>
   </div>
 
