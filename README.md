@@ -87,7 +87,7 @@ Edge cases you can try:
   - Every API call is simulated with a 300–900 ms delay.
   - Passwords are not hashed.
   - The device/server time check, token expiry, data sync, re-upload and attachment upload always succeed.
-- **Lottie animations** are replaced by static images (`inspection.png`, `final_inspection.png`, `choco_group.png`, `pro_doc.png`) or the app's GIFs.
+- **Other Lottie animations** are replaced by static images (`final_inspection.png`, `choco_group.png`, `pro_doc.png`) or the app's GIFs.
 - **Camera / gallery:**
   - The *Pick Image* dialog opens a browser file input (`capture` on mobile).
   - Photos are shrunk to small JPEGs and kept in localStorage.
@@ -109,5 +109,5 @@ Edge cases you can try:
 - **Back navigation:**
   - The phone frame has an Android-style navigation bar with a **back button** (◁). `Esc` does the same. It closes the topmost menu, dialog, picker or drawer first, then goes back a page, including the PopScope confirmations. On a real phone-sized screen the bar hides and the browser/OS back is used.
   - A back arrow was also added to app bars where Flutter relies only on the system back button, such as the module pages and the Incoming / Finish Goods main lists.
-- **Landing animation:** the landing page plays a Lottie animation (`93792-isometric-delivery-box.json`) in the app. Lottie needs a JS player, which the preview rules don't allow, so `inspection.png` stands in for it. The Mayora logo appears on the login page, as in the app.
+- **Landing animation:** the app plays the Lottie animation `93792-isometric-delivery-box.json` on the landing page. Lottie needs a JS player, which the preview rules don't allow, so a GIF export of the same animation (`assets/isometric_delivery_box.gif`) plays instead. The Mayora logo appears on the login page, as in the app.
 - **Branding and data:** branding images come from the app's `assets/`. All people, plants, vendors, POs, SPEs and products are made up. The app's API keys and endpoints are not used.

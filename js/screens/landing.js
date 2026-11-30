@@ -11,7 +11,7 @@
         <div class="lp-ver"><span style="width:20%"></span><div class="v">Ver. ${esc(MainService.currentVersionName)}</div>
           <button class="ibtn" data-inbox aria-label="Inbox">${icon('mail')}</button>
           <button class="ibtn" data-faq aria-label="FAQ">${icon('info')}</button></div>
-        <img class="lp-hero" src="assets/inspection.png" alt="">
+        <img class="lp-hero" src="assets/isometric_delivery_box.gif" alt="">
         <div class="lp-mods">${MODS.map(([img, m]) => `<button data-mod="${esc(m)}"><img src="assets/${img}" alt=""><span>${esc(m)}</span></button>`).join('')}</div>
         <div class="helpdesk"><div class="grad">
           <b>Jam Operasional IT Helpdesk</b>
