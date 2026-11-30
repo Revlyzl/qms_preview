@@ -1,0 +1,74 @@
+/* Design tokens — mirrors lib/core/constants/app_colors.dart + MainService.theme() (core/base/main_service.dart)
+   The app uses Material 2 (useMaterial3: false) with Roboto and one seed colour per module. */
+:root {
+  /* App palette (required names) — default palette = AppColors.defaultPalette (sourcingRed) */
+  --primary: #D20001;        /* AppColors.sourcingRed (palette.seed) */
+  --primary-dark: #AE0000;   /* AppColors.darkSourcingRed (palette.darkSeed → AppBar) */
+  --accent: #FFB200;         /* AppColors.gold */
+  --bg: #FAFAFA;             /* Material 2 scaffoldBackgroundColor (grey 50) */
+  --surface: #FFFFFF;
+  --text: #212121;           /* Material 2 body text (black87) */
+  --text-2: #757575;         /* Colors.grey */
+  --border: #BDBDBD;         /* Colors.grey.shade400 */
+  --success: #4CAF50;        /* Colors.green */
+  --warning: #FFAB40;        /* Colors.orangeAccent */
+  --error: #D20001;          /* AppColors.sourcingRed */
+
+  /* App-specific (AppColors.*) */
+  --gold-amber: #E0C27C;     /* goldAmber */
+  --soft-gold: #D3CEB1;      /* softGold */
+  --pastel: #F7F6F4;         /* pastel */
+  --panel-purple: #6A5ACD;   /* panelPurple */
+  --blue: #1A8BB5;           /* blue */
+  --dark-blue: #0C6DA9;      /* darblue */
+  --purple: #7458CE;         /* purple */
+  --dark-purple: #826ACD;    /* darkPurple */
+  --gold: #FFB200;           /* gold */
+  --text-black: #404040;     /* textBlack */
+  --bg-white: #FAF9F6;       /* backgroundWhite */
+  --grey-200: #EEEEEE;       /* Colors.grey[200] */
+  --orange: #FF9800;         /* Colors.orange */
+  --link-blue: #2196F3;      /* Colors.blue */
+
+  /* Per-module theme, swapped by [data-mod] on #phone (MainService.setTheme) */
+  --seed: var(--primary);
+  --appbar: var(--primary-dark);
+  --on-appbar: #FFFFFF;
+
+  --r-sm: 4px; --r: 5px; --r-lg: 10px; --r-pill: 999px;
+  --shadow: 0 1px 3px rgba(0,0,0,.2), 0 1px 1px rgba(0,0,0,.14);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,.14);
+  --shadow-card: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.12);
+  --shadow-appbar: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px rgba(0,0,0,.14), 0 1px 10px rgba(0,0,0,.12);
+
+  --font: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif; /* Flutter default on Android */
+  --font-head: var(--font);
+
+  /* Stage + side panel (outside the phone) — light tint of sourcingRed */
+  --stage-bg: linear-gradient(160deg, #FBEDEC 0%, #F3E4E1 55%, #EADBD7 100%);
+  --side-text: #3A3A3A;
+  --side-accent: var(--primary-dark);
+  --side-code-bg: rgba(0,0,0,.06);
+  --side-card: rgba(255,255,255,.7);
+  --side-line: rgba(0,0,0,.08);
+}
+
+/* Module themes — AppColors.themePalette */
+[data-mod="Field"] { --seed: #0C6DA9; --appbar: #0C6DA9; }           /* darblue / darblue */
+[data-mod="Panel"] { --seed: #7458CE; --appbar: #826ACD; }           /* purple / darkPurple */
+[data-mod="Incoming"] { --seed: #FFB200; --appbar: #FFB200; }        /* gold / gold */
+[data-mod="Finish Goods"] { --seed: #D20001; --appbar: #AE0000; }    /* sourcingRed / darkSourcingRed */
+
+/* Only the stage follows the OS dark mode; the app inside the phone keeps its own theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stage-bg: #15161A; --side-text: #E6E6EA;
+    --side-card: rgba(255,255,255,.05); --side-line: rgba(255,255,255,.1);
+    --side-code-bg: rgba(255,255,255,.08); --side-accent: #FF8A80;
+  }
+}
+:root[data-theme="dark"] {
+  --stage-bg: #15161A; --side-text: #E6E6EA;
+  --side-card: rgba(255,255,255,.05); --side-line: rgba(255,255,255,.1);
+  --side-code-bg: rgba(255,255,255,.08); --side-accent: #FF8A80;
+}
