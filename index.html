@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#AE0000">
+  <title>QMS Preview</title>
+  <meta name="description" content="Web preview of the QMS (Quality Management System) quality-control app (pure HTML/CSS/JS, demo data in localStorage).">
+  <link rel="icon" href="assets/app_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+  <div class="stage">
+    <aside class="side">
+      <img src="assets/app_icon.png" alt="" width="64" height="64">
+      <h1>QMS</h1>
+      <p>Web preview of a Flutter app for factory quality control: QC Field shift tasks, Panel sensory evaluation, Incoming material checks and Finish Goods checks. All data is simulated and stays in this browser.</p>
+      <div class="acc" id="demoAccounts"></div>
+      <button class="resetlink" id="resetDemo" type="button">Reset demo data</button>
+    </aside>
+    <div class="phone" id="phone">
+      <div id="app"></div>
+      <nav class="navbar" aria-label="Device navigation">
+        <button id="deviceBack" type="button" aria-label="Back" title="Back"><span class="ms" aria-hidden="true" style="transform:rotate(180deg)">play_arrow</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- order: core → data → db → components → screens → app -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/data/seed.js"></script>
+  <script src="js/core/db.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/snackbar.js"></script>
+  <script src="js/components/dialog.js"></script>
+  <script src="js/components/listdata.js"></script>
+  <script src="js/components/form.js"></script>
+  <script src="js/components/checkform.js"></script>
+
+  <script src="js/screens/landing.js"></script>
+  <script src="js/screens/login.js"></script>
+  <script src="js/screens/home.js"></script>
+  <script src="js/screens/inbox.js"></script>
+  <script src="js/screens/faq.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
