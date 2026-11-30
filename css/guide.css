@@ -183,3 +183,24 @@ kbd {
 @media (max-width: 520px), (max-height: 640px) {
   :root .phone, :root[data-theme="dark"] .phone, :root:not([data-theme="light"]) .phone { box-shadow: none; }
 }
+
+/* ---------- Fake status bar in the phone frame (beside the notch) ---------- */
+.statusbar {
+  position: absolute; top: 0; left: 0; right: 0; height: var(--safe-top); z-index: 998;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 3px 26px 0 30px;
+  background: #FAFAFA; color: #212121;
+  font: 600 13px/1 'Roboto', system-ui, sans-serif; letter-spacing: .2px;
+  pointer-events: none; user-select: none;
+  transition: background-color .2s, color .2s;
+}
+.statusbar.on-dark { color: #fff; }
+.statusbar .sb-icons { display: flex; align-items: center; gap: 4px; }
+.statusbar .ms { font-size: 16px; }
+.statusbar .sb-batt { display: flex; align-items: center; gap: 1px; }
+.statusbar .sb-batt .ms { font-size: 17px; transform: rotate(90deg); }
+.statusbar [data-pct] { font-size: 11.5px; font-weight: 600; }
+.statusbar [data-pct]:empty { display: none; }
+@media (max-width: 520px), (max-height: 640px) {
+  .statusbar { display: none; }
+}
