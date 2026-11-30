@@ -1,15 +1,16 @@
-/* Demo guide: side panel next to the phone frame on desktop, bottom sheet on small screens.
-   Loaded after base.css so it can extend the shared preview frame without editing it. */
+/* ===== Shared demo guide layer — PREVIEW_GUIDE.md §4.1, copy verbatim; app colours come from tokens.css ===== */
+/* Demo guide: side panel next to the phone frame on desktop, bottom sheet on small screens,
+   theme switch and status bar. Loaded after screens.css so it can extend the shared frame without editing it. */
 
 :root {
-  --sheet-bg: #FFF9F8;
+  --sheet-bg: color-mix(in srgb, var(--side-accent) 3%, #FFFFFF);
   --side-muted: rgba(58,58,58,.68);
-  --side-hover: rgba(174,0,0,.06);
+  --side-hover: color-mix(in srgb, var(--side-accent) 7%, transparent); /* follows each app's accent */
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sheet-bg: #1E1F24; --side-muted: rgba(230,230,234,.62); --side-hover: rgba(255,138,128,.08); }
+  :root:not([data-theme="light"]) { --sheet-bg: #1E1F24; --side-muted: rgba(230,230,234,.62); }
 }
-:root[data-theme="dark"] { --sheet-bg: #1E1F24; --side-muted: rgba(230,230,234,.62); --side-hover: rgba(255,138,128,.08); }
+:root[data-theme="dark"] { --sheet-bg: #1E1F24; --side-muted: rgba(230,230,234,.62); }
 
 body, .stage, .side, .acc, .acct, .gs-panel { transition: background-color .25s, color .25s, border-color .25s; }
 
